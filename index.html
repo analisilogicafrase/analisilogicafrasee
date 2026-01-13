@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Scopri come utilizzare uno strumento gratuito per l'analisi logica online. Impara a identificare soggetto, predicato e complementi in qualsiasi frase italiana.">
+    <meta name="keywords" content="analisi logica online, analisi grammaticale, strumenti gratuiti, italiano, scuola">
+    <title>Analisi Logica Online: Lo Strumento Gratuito per Studenti e Insegnanti</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.png" type="image/png">
+
+    <style>
+        /* General Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Style */
+        header {
+            background-color: #00b894; 
+            padding: 15px 0;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo-img {
+            max-height: 60px;
+            max-width: 90%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Main Container */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .content-box {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e1e1e1;
+        }
+
+        /* --- FAKE TOOL UI STYLES --- */
+        .replica-container {
+            margin: 30px 0;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+        }
+
+        .input-card {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            background: #fff;
+            margin-bottom: 20px;
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .replica-container:hover .input-card,
+        .replica-container:hover .examples-card {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: #b2bec3;
+        }
+
+        .input-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #b2bec3;
+            font-weight: 500;
+        }
+
+        .mic-btn {
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .fake-textarea {
+            width: 100%;
+            height: 100px;
+            border: 1px solid #000;
+            border-radius: 5px;
+            padding: 10px;
+            font-family: inherit;
+            font-size: 16px;
+            color: #777;
+            background: #fff;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .char-limit {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 15px;
+        }
+
+        .analyze-btn-large {
+            width: 100%;
+            padding: 12px;
+            background: #fff;
+            border: 1px solid #000;
+            border-radius: 5px;
+            font-size: 16px;
+            color: #000;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .examples-card {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            background: #fff;
+        }
+
+        .examples-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        .pills-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .pill {
+            border: 1px solid #000;
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 14px;
+            color: #333;
+            background: #fff;
+            display: inline-block;
+        }
+
+        /* Typography */
+        h1 { color: #2d3436; font-size: 28px; margin-bottom: 15px; border-bottom: 2px solid #00b894; padding-bottom: 10px; }
+        h2 { color: #00b894; margin-top: 30px; margin-bottom: 15px; font-size: 22px; }
+        h3 { color: #444; margin-top: 20px; margin-bottom: 10px; font-size: 18px; }
+        p { margin-bottom: 15px; font-size: 17px; color: #555; text-align: justify; }
+        
+        ul, ol { margin-bottom: 20px; padding-left: 25px; }
+        li { margin-bottom: 8px; color: #555; }
+        
+        /* Link Styling */
+        a.text-link, a[target="_blank"]:not(.replica-container) { 
+            color: #00b894; text-decoration: none; border-bottom: 1px dotted #00b894; font-weight: bold; 
+        }
+        a.text-link:hover, a[target="_blank"]:not(.replica-container):hover { 
+            color: #019677; border-bottom: 1px solid #019677; 
+        }
+
+        footer { background-color: #2d3436; color: #b2bec3; text-align: center; padding: 20px 0; font-size: 14px; margin-top: auto; }
+
+        @media (max-width: 600px) {
+            .content-box { padding: 20px; }
+            h1 { font-size: 24px; }
+            .pills-wrapper { flex-direction: column; }
+            .pill { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <a href="index.html">
+            <img src="logo.png" alt="Analisi Logica Logo" class="logo-img">
+        </a>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="content-box">
+            
+            <h1>Analisi Logica Online: Lo Strumento Perfetto per Studenti e Insegnanti</h1>
+
+            <!-- LINK 1: FIRST PARAGRAPH -->
+            <p>Se sei uno studente o un appassionato della lingua italiana, sai quanto può essere complicato comprendere la struttura di una frase. Fortunatamente, oggi è possibile effettuare un’<a href="https://analisilogicafrase.it/" target="_blank" class="text-link">analisi logica online</a> in modo semplice e veloce, grazie a strumenti gratuiti che permettono di identificare ogni componente della frase, dal soggetto al predicato, fino ai vari complementi.</p>
+
+            <!-- FAKE TOOL (Search Bar) -->
+            <a href="https://analisilogicafrase.it/" target="_blank" class="replica-container">
+                <div class="input-card">
+                    <div class="input-header">
+                        <span>Quale frase devo analizzare?</span>
+                        <div class="mic-btn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+                            Dettatura
+                        </div>
+                    </div>
+                    <div class="fake-textarea">Inserisci la tua frase qui...</div>
+                    <div class="char-limit">
+                        <span>Limite: 500 caratteri</span>
+                        <span>0/500</span>
+                    </div>
+                    <div class="analyze-btn-large">Analizza Frase</div>
+                </div>
+
+                <div class="examples-card">
+                    <div class="examples-title">Frasi di Esempio</div>
+                    <div class="pills-wrapper">
+                        <div class="pill">Il bambino gioca nel parco</div>
+                        <div class="pill">Maria legge un libro interessante</div>
+                        <div class="pill">Gli studenti studiano per l'esame</div>
+                    </div>
+                </div>
+            </a>
+            <!-- END FAKE TOOL -->
+
+            <h2>Cos’è l’Analisi Logica</h2>
+            <p>L’analisi logica è una disciplina fondamentale della grammatica italiana che consente di scomporre una frase nei suoi elementi principali. Identificare correttamente soggetto, predicato e complementi è essenziale non solo per gli studenti, ma anche per chi insegna o vuole migliorare la propria padronanza della lingua.</p>
+
+            <h2>Perché Utilizzare uno Strumento di Analisi Logica Online</h2>
+            <!-- Removed middle link -->
+            <p>Effettuare l’analisi logica manualmente può richiedere tempo e una buona conoscenza della grammatica. Con uno strumento di analisi logica online, puoi:</p>
+            <ul>
+                <li>Risparmiare tempo durante lo studio o la preparazione di lezioni;</li>
+                <li>Verificare la correttezza delle tue analisi;</li>
+                <li>Ricevere spiegazioni dettagliate su soggetto, predicato e complementi;</li>
+                <li>Apprendere in modo interattivo attraverso esempi pratici.</li>
+            </ul>
+
+            <h2>Come Funziona lo Strumento</h2>
+            <!-- Removed middle link -->
+            <p>Utilizzare un sito di analisi logica online è semplice. Basta inserire la frase che vuoi analizzare nel campo dedicato e premere il pulsante di avvio. Il sistema elaborerà automaticamente la struttura della frase, evidenziando ciascun elemento con la sua funzione grammaticale. Alcuni strumenti offrono anche esempi di frasi complesse per comprendere meglio le subordinate e i complementi indiretti.</p>
+
+            <h2>Vantaggi dell’Analisi Logica Online</h2>
+            <p>L’uso di strumenti online per l’analisi logica offre numerosi vantaggi:</p>
+            <ol>
+                <li><strong>Accessibilità:</strong> Puoi usarlo da qualsiasi dispositivo, sia PC che smartphone.</li>
+                <li><strong>Gratis:</strong> Non è richiesta registrazione o pagamento.</li>
+                <li><strong>Interattivo:</strong> Ottieni feedback immediato e spiegazioni dettagliate.</li>
+                <li><strong>Apprendimento continuo:</strong> Migliora progressivamente la tua capacità di comprendere le frasi italiane.</li>
+            </ol>
+
+            <h2>Conclusione</h2>
+            <!-- LINK 2: LAST PARAGRAPH -->
+            <p>In sintesi, effettuare un’<a href="https://analisilogicafrase.it/" target="_blank" class="text-link">analisi logica online</a> è uno strumento essenziale per studenti, insegnanti e chiunque desideri perfezionare la propria conoscenza della grammatica italiana. Grazie a piattaforme gratuite e intuitive, analizzare una frase complessa non è mai stato così semplice ed educativo.</p>
+        
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2026 Analisi Logica Strumenti. Tutti i diritti riservati.</p>
+    </footer>
+
+</body>
+</html>
